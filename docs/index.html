@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CTF-G2 — Hunt hidden codes on a fake company site</title>
+  <meta name="description" content="CTF-G2 is a browser Capture The Flag challenge. Explore the DeepSolutions pages, find ten hidden codes, skip traps, and unlock the final stage.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0b0b">
+  <link rel="canonical" href="https://siddhubn.github.io/CTF-G2/">
+  <meta property="og:title" content="CTF-G2">
+  <meta property="og:description" content="CTF-G2 is a browser Capture The Flag challenge. Explore the DeepSolutions pages, find ten hidden codes, skip traps, and unlock the final stage.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://siddhubn.github.io/CTF-G2/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#content">CTF-G2</a>
+      <nav class="site-nav" aria-label="Sections">
+        <ul>
+          <li><a href="#what">What it is</a></li>
+          <li><a href="#used">Where it's used</a></li>
+          <li><a href="#run">Run locally</a></li>
+          <li><a href="#stack">Tech stack</a></li>
+          <li><a href="#future">Future scope</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="content">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="kicker">Static HTML · CSS · browser CTF</p>
+          <h1 id="content" tabindex="-1">CTF-G2</h1>
+          <p class="tagline">A Capture The Flag site dressed as DeepSolutions. Inspect the pages, find the real codes, and ignore the traps.</p>
+          <ul class="badges" aria-label="Technologies">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+            <li>GitHub Pages</li>
+          </ul>
+          <div class="hero-actions">
+            <a class="btn btn-github" href="https://github.com/Siddhubn/CTF-G2">View on GitHub</a>
+            <a class="btn btn-live" href="app/">Live Preview</a>
+          </div>
+        </div>
+        <aside class="hero-aside">
+          <svg class="mark" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+            <rect x="18" y="18" width="124" height="124" stroke="#e10600" stroke-width="3"/>
+            <path d="M40 52h80M40 80h52M40 108h64" stroke="#ffffff" stroke-width="3" stroke-linecap="square"/>
+            <circle cx="118" cy="108" r="10" stroke="#ffffff" stroke-width="3"/>
+            <path d="M48 40v80" stroke="#e10600" stroke-width="3"/>
+          </svg>
+          <dl class="aside-facts">
+            <div>
+              <dt>Codes</dt>
+              <dd>ten to find across the pages</dd>
+            </div>
+            <div>
+              <dt>Theme</dt>
+              <dd>DeepSolutions company site</dd>
+            </div>
+            <div>
+              <dt>Tools</dt>
+              <dd>DevTools, source view, console</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="what" aria-labelledby="what-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-index">01</p>
+          <h2 id="what-heading">What it is</h2>
+        </div>
+        <div class="prose">
+          <p>CTF-G2 is a static Capture The Flag challenge. The playable site looks like a normal IT company called DeepSolutions. Codes are hidden in the markup, attributes, styles, comments, and small scripts. The README asks you to find ten of them, skip fake ones that have no clue, and combine the valid set into a final password for the last stage.</p>
+          <p>Every page carries a banner that the site is for demo and educational use. There is no server, no database, and no package manager. You play in the browser with inspection tools.</p>
+        </div>
+        <div class="card-grid">
+          <article class="card">
+            <h3>Seven nav pages</h3>
+            <p>The shared nav links <code>index.html</code>, <code>about.html</code>, <code>services.html</code>, <code>portfolio.html</code>, <code>team.html</code>, <code>blog.html</code>, and <code>contact.html</code>.</p>
+          </article>
+          <article class="card">
+            <h3>Extra 404 page</h3>
+            <p><code>services.html</code> links to <code>404_.html</code> from the IoT accordion panel. That file is a short standalone page, not a full nav layout.</p>
+          </article>
+          <article class="card">
+            <h3>Shared stylesheet</h3>
+            <p>Layout, motion, and page sections live in <code>style/style.css</code>, with images under <code>style/images/</code>.</p>
+          </article>
+          <article class="card">
+            <h3>Small inline scripts</h3>
+            <p><code>about.html</code> toggles FAQ answers. <code>services.html</code> opens accordion panels. <code>contact.html</code> changes a short note when you click Submit.</p>
+          </article>
+          <article class="card">
+            <h3>Clues and traps</h3>
+            <p>Hints sit in titles, alt text, comments, and other attributes. The README warns that some codes look real but have no matching clue.</p>
+          </article>
+          <article class="card">
+            <h3>Final password</h3>
+            <p>After the ten valid codes are found, players combine them into the password that opens the last stage. This showcase does not list those values.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="used" aria-labelledby="used-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-index">02</p>
+          <h2 id="used-heading">Where it's used</h2>
+        </div>
+        <div class="prose">
+          <p>This is a practice CTF for people learning to read HTML, CSS, and light JavaScript in the browser. It fits a classroom, a club meetup, or a solo session on a laptop.</p>
+        </div>
+        <div class="split-grid">
+          <article class="card">
+            <h3>Web inspection practice</h3>
+            <p>Use DevTools, View Source, and the console to dig through attributes and styles without running exploit tools.</p>
+          </article>
+          <article class="card">
+            <h3>Attention to detail</h3>
+            <p>Valid codes come with clues. Numbers that appear without a clue are traps, per the README rules.</p>
+          </article>
+          <article class="card">
+            <h3>Demo or workshop</h3>
+            <p>The header on each page states the site is for demo and educational purposes only.</p>
+          </article>
+          <article class="card">
+            <h3>Offline copy</h3>
+            <p>Clone the repo and open the HTML files locally. No API keys or install step are required.</p>
+          </article>
+        </div>
+        <p class="prose">The README asks for a laptop or PC, basic HTML/CSS/JavaScript knowledge, and browser tools only. No brute-forcing, no answer sharing, and no automated scripts.</p>
+      </div>
+    </section>
+
+    <section class="section" id="run" aria-labelledby="run-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-index">03</p>
+          <h2 id="run-heading">Run it locally</h2>
+        </div>
+        <div class="prose">
+          <h3>Prerequisites</h3>
+          <ul class="plain-list">
+            <li>A current browser with DevTools (the README points at <code>Ctrl</code>+<code>Shift</code>+<code>I</code> / <code>F12</code> and View Source with <code>Ctrl</code>+<code>U</code>).</li>
+            <li>Git, if you want a local copy of the repo.</li>
+            <li>No language runtime, package manager, or environment variables. The challenge is plain static files.</li>
+          </ul>
+        </div>
+
+        <div class="copyable">
+          <div class="code-bar">
+            <p class="block-label">Clone</p>
+            <div class="copy">
+            <button type="button" class="copy-button" command="--copy" commandfor="cmd-clone" aria-label="Copy clone commands">
+              <svg class="icon icon-copy" aria-hidden="true"><use href="#i-copy"></use></svg>
+              <svg class="icon icon-check" aria-hidden="true"><use href="#i-check"></use></svg>
+            </button>
+            <span class="tip" role="status"></span>
+            </div>
+          </div>
+          <pre tabindex="0"><code id="cmd-clone">git clone https://github.com/Siddhubn/CTF-G2.git
+cd CTF-G2</code></pre>
+        </div>
+        <p>Open <code>index.html</code> from the repo root in your browser to play the copy that still lives at the top level. The same site is also under <code>docs/app/</code> for the GitHub Pages showcase layout.</p>
+
+        <div class="copyable">
+          <div class="code-bar">
+            <p class="block-label">Open the challenge from docs/app</p>
+            <div class="copy">
+            <button type="button" class="copy-button" command="--copy" commandfor="cmd-open-app" aria-label="Copy path to the challenge entry page">
+              <svg class="icon icon-copy" aria-hidden="true"><use href="#i-copy"></use></svg>
+              <svg class="icon icon-check" aria-hidden="true"><use href="#i-check"></use></svg>
+            </button>
+            <span class="tip" role="status"></span>
+            </div>
+          </div>
+          <pre tabindex="0"><code id="cmd-open-app">docs/app/index.html</code></pre>
+        </div>
+        <p>From there, follow the nav to About, Services, Portfolio, Team, Blog, and Contact. The Services IoT panel links to <code>404_.html</code>.</p>
+        <p>On GitHub Pages, once the site is served from <code>/docs</code>, the showcase is the root and the challenge is at <code>app/</code>:</p>
+        <ul class="route-list">
+          <li><code>https://siddhubn.github.io/CTF-G2/</code> showcase</li>
+          <li><code>https://siddhubn.github.io/CTF-G2/app/</code> DeepSolutions challenge</li>
+          <li><code>https://siddhubn.github.io/CTF-G2/app/about.html</code> About</li>
+          <li><code>https://siddhubn.github.io/CTF-G2/app/services.html</code> Services</li>
+          <li><code>https://siddhubn.github.io/CTF-G2/app/portfolio.html</code> Portfolio</li>
+          <li><code>https://siddhubn.github.io/CTF-G2/app/team.html</code> Team</li>
+          <li><code>https://siddhubn.github.io/CTF-G2/app/blog.html</code> Blog</li>
+          <li><code>https://siddhubn.github.io/CTF-G2/app/contact.html</code> Contact</li>
+          <li><code>https://siddhubn.github.io/CTF-G2/app/404_.html</code> linked 404 page</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="stack" aria-labelledby="stack-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-index">04</p>
+          <h2 id="stack-heading">Tech stack</h2>
+        </div>
+        <ul class="stack">
+          <li>
+            <strong>HTML</strong>
+            <p>Eight HTML files at the challenge root: seven nav pages plus <code>404_.html</code>.</p>
+          </li>
+          <li>
+            <strong>CSS</strong>
+            <p>One shared sheet at <code>style/style.css</code> (about 1,000 lines) with page sections, tables, flip boxes, and keyframe fades.</p>
+          </li>
+          <li>
+            <strong>Images</strong>
+            <p>JPEG and JPG assets in <code>style/images/</code>, including the header background, office photo, and team portraits.</p>
+          </li>
+          <li>
+            <strong>Inline JavaScript</strong>
+            <p>FAQ toggles on About, accordion panels on Services, and a short Submit handler on Contact. No separate <code>.js</code> file in the challenge site.</p>
+          </li>
+          <li>
+            <strong>Google Fonts</strong>
+            <p><code>index.html</code> loads Liter. The stylesheet also names Montserrat, Bitter, Roboto Condensed, and Arial.</p>
+          </li>
+          <li>
+            <strong>GitHub Pages</strong>
+            <p>The README and homepage field point at <code>https://siddhubn.github.io/CTF-G2/</code>. This showcase folder is meant to be served from <code>/docs</code>.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="future" aria-labelledby="future-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-index">05</p>
+          <h2 id="future-heading">Future scope</h2>
+        </div>
+        <div class="prose">
+          <p>These are the next steps already implied by the files and docs, not a new product plan. Challenge answers stay out of this list.</p>
+        </div>
+        <ol class="steps">
+          <li>Switch GitHub Pages from branch <code>main</code> path <code>/</code> to path <code>/docs</code> so visitors land on this showcase first. Until that change, Pages still serves the root HTML files.</li>
+          <li>Load the fonts that <code>style/style.css</code> names (Montserrat, Bitter, Roboto Condensed), or drop those family names. Only Liter is linked from <code>index.html</code> today.</li>
+          <li>Fix the markup on <code>team.html</code>: a <code>team-member</code> <code>div</code> is closed with <code>&lt;/section&gt;</code>, and the outer <code>team-content</code> section is never closed.</li>
+          <li>Decide what the Contact Submit control should do. The button is <code>type="submit"</code> inside a form with no action, and <code>myFunction</code> only swaps the text of <code>#myDIV</code>.</li>
+          <li>Either host or remove the remote Vecteezy background URL in <code>style/style.css</code>, so layout does not depend on that third-party image.</li>
+          <li>Point the README “Wanna Try out the Game” link at <code>app/</code> once Pages serves from <code>/docs</code>, so that link opens the challenge instead of the showcase.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Built by <a href="https://github.com/Siddhubn">Siddharth B N</a></p>
+    </div>
+  </footer>
+
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <symbol id="i-copy" viewBox="0 0 24 24">
+      <rect x="8" y="8" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.75"></rect>
+      <path d="M16 8V5H4v12h3" fill="none" stroke="currentColor" stroke-width="1.75"></path>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="M5 12.5 10 17.5 19 7.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path>
+    </symbol>
+  </svg>
+  <script src="script.js"></script>
+</body>
+</html>
